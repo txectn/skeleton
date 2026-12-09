@@ -67,19 +67,16 @@ The backend is organized into **18 Django applications**, each responsible for a
 
 - **Name:** `accounts`
 - **Endpoint:** `/api/auth/`
+- **Providers:** Google, Facebook, Clerk (Email OTP).
 - **HTTP Method:** `POST`
-- **Supported Providers:** Google, Facebook, Clerk (Email OTP).
+- **Authentication:** Bearer token (Google authorization code, Facebook authorization code, Clerk session token).
 
 ### Request Data Format
 
-The backend accepts authentication requests from three providers. All requests use the same endpoint and JSON body structure, but the authorization token differs depending on the provider.
-
-#### 1. Google Authentication
-
 **Headers:**
 
 ```http
-Authorization: Bearer <google_authorization_code>
+Authorization: Bearer <provider_token>
 Content-Type: application/json
 ```
 
@@ -87,57 +84,11 @@ Content-Type: application/json
 
 ```json
 {
-    "provider": "google",
-    "device": {
-        "device": "Desktop",
-        "browser": "<browser_user_agent>",
-        "operating_system": "<operating_system>"
-    }
-}
-```
-
-#### 2. Facebook Authentication
-
-**Headers:**
-
-```http
-Authorization: Bearer <facebook_authorization_code>
-Content-Type: application/json
-```
-
-**Request Body:**
-
-```json
-{
-    "provider": "facebook",
-    "device": {
-        "device": "Desktop",
-        "browser": "<browser_user_agent>",
-        "operating_system": "<operating_system>"
-    }
-}
-```
-
-#### 3. Clerk Authentication (Email OTP)
-
-Clerk handles email OTP verification on the frontend. After successful verification, the frontend retrieves a Clerk session token and sends it to the backend.
-
-**Headers:**
-
-```http
-Authorization: Bearer <clerk_session_token>
-Content-Type: application/json
-```
-
-**Request Body:**
-
-```json
-{
-    "provider": "clerk",
+    "provider": "google, facebook, clerk",
     "device": {
         "device": "<device_platform>",
         "browser": "<browser_user_agent>",
-        "operating_system": "<browser_user_agent>"
+        "operating_system": "<operating_system>"
     }
 }
 ```
@@ -146,7 +97,7 @@ Content-Type: application/json
 
 | Field | Type | Description |
 |---|---|---|
-| `provider` | String | Authentication provider: `google`, `facebook`, or `clerk`. |
+| `provider` | String | Authentication provider: `google`, `facebook`, `clerk`. |
 | `device` | Object | Contains device information. |
 | `device.device` | String | Device type or platform. |
 | `device.browser` | String | Browser user-agent string. |
@@ -154,7 +105,7 @@ Content-Type: application/json
 
 ### Response
 
-On successful authentication, the backend returns access and refresh tokens:
+On successful authentication, the backend returns authentication tokens:
 
 ```json
 {
