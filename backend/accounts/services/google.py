@@ -1,3 +1,33 @@
+"""
+# for test
+
+import logging
+
+logger = logging.getLogger(__name__)
+
+from rest_framework.exceptions import (
+    AuthenticationFailed,
+)
+
+class GoogleService:
+
+    @staticmethod
+    def verify(request):
+        auth_header = request.headers.get("Authorization", "")
+
+        if auth_header == "Bearer xxx":
+            return {
+                "provider": "google",
+                "email": "nahid32277@gmail.com",
+                "provider_user_id": "123456789",
+                "first_name": "Nahid",
+                "last_name": "Hossain",
+            }
+
+        raise AuthenticationFailed("Authentication failed.")
+        """
+
+
 import logging
 
 import requests
@@ -126,3 +156,4 @@ class GoogleService:
             "first_name": payload.get("given_name"),
             "last_name": payload.get("family_name"),
         }
+
