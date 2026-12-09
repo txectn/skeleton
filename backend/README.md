@@ -76,6 +76,24 @@ On successful authentication, the backend returns authentication tokens and user
 | `last_name` | String | User's last name. |
 | `new_user` | Boolean | Indicates whether the user was newly registered. |
 
+
+#### Testing Instructions
+
+For testing purposes, open the following files:
+
+- `backend/accounts/services/clerk_verification.py`
+- `backend/accounts/services/google.py`
+- `backend/accounts/services/facebook.py`
+
+In each file:
+
+1. Comment out the main authentication code.
+2. Uncomment the temporary test code.
+3. Run the authentication API request using the test credentials. For bearer token use `xxx`.
+
+**Important:** Restore the main authentication code and comment out the test code before deploying to production.
+
+
 ---
 
 ### 1.2. Refresh Token
