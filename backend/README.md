@@ -69,7 +69,6 @@ The backend is organized into **18 Django applications**, each responsible for a
 - **Endpoint:** `/api/auth/`
 - **Providers:** Google, Facebook, Clerk (Email OTP).
 - **HTTP Method:** `POST`
-- **Authentication:** Bearer token (Google authorization code, Facebook authorization code, Clerk session token).
 
 ### Request Data Format
 
@@ -79,6 +78,8 @@ The backend is organized into **18 Django applications**, each responsible for a
 Authorization: Bearer <provider_token>
 Content-Type: application/json
 ```
+
+- **Authentication:** Bearer token (Google authorization code, Facebook authorization code, Clerk session token).
 
 **Request Body:**
 
