@@ -1,3 +1,4 @@
+
 # Backend API Documentation
 
 The backend is organized into **18 Django applications**, each responsible for a specific area of the system and its own API endpoints. Here each app's documentation is provided.
@@ -46,7 +47,6 @@ Content-Type: application/json
 | `device.browser` | String | Browser user-agent string. |
 | `device.operating_system` | String | Operating system information. |
 
-
 #### Response
 
 On successful authentication, the backend returns authentication tokens and user information.
@@ -76,6 +76,8 @@ On successful authentication, the backend returns authentication tokens and user
 | `last_name` | String | User's last name. |
 | `new_user` | Boolean | Indicates whether the user was newly registered. |
 
+---
+
 ### 1.2. Refresh Token
 
 - **Endpoint:** `/api/refresh/`
@@ -84,6 +86,10 @@ On successful authentication, the backend returns authentication tokens and user
 #### Request Data Format
 
 **Headers:**
+
+```http
+Content-Type: application/json
+```
 
 **Request Body:**
 
@@ -101,7 +107,7 @@ On successful authentication, the backend returns authentication tokens and user
 
 #### Response
 
-On successful token refresh, the backend returns new access token.
+On successful token refresh, the backend returns a new access token.
 
 ```json
 {
@@ -114,4 +120,3 @@ On successful token refresh, the backend returns new access token.
 | Field | Type | Description |
 |---|---|---|
 | `access` | String | New JWT access token. |
-
