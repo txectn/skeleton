@@ -26,6 +26,8 @@ class Product(models.Model):
         Brand,
         on_delete=models.PROTECT,
         related_name="products",
+        blank=True,
+        null=True,
     )
 
     model = models.ForeignKey(

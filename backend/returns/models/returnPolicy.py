@@ -1,9 +1,19 @@
 from django.db import models
 
+from products.models import ShippingClassRate
+
 class ReturnPolicy(models.Model):
 
     name = models.CharField(
         max_length=100,
+    )
+
+    shipping_class_rates = models.ForeignKey(
+        ShippingClassRate,
+        related_name="return_policies",
+        on_delete=models.PROTECT,
+        blank=True,
+        null=True,
     )
 
     return_window_days = models.PositiveIntegerField(

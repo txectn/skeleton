@@ -35,6 +35,14 @@ class Order(models.Model):
         default=0,
     )
 
+    shipping_class_rate = models.ForeignKey(
+        "products.ShippingClassRate",
+        on_delete=models.PROTECT,
+        related_name="orders_shipping_class_rate",
+        null=True,
+        blank=True,
+    )
+
     shipping = models.DecimalField(
         max_digits=12,
         decimal_places=2,

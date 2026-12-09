@@ -1,0 +1,59 @@
+.menu {
+    position: absolute;
+
+    width: 46rem;
+    min-height: 37rem;
+    max-height: 37rem;
+
+    top: 80px;
+    left: auto;
+    right: 7rem;
+
+    transform: translateY(-20px);
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+
+    background-color: var(--bg-main);
+    box-shadow: 0 0 20px -3px var(--shadow-80);
+    
+    border-radius: 2rem;
+
+    opacity: 0;
+    pointer-events: none;
+
+    /* Animation */
+    transition:
+        opacity 0.28s ease,
+        transform 0.38s ease;
+
+    z-index: 12;
+}
+
+.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+@media (max-width: 600px) {
+    .menu {
+        position: fixed;
+
+        width: calc(100vw - 30px);
+        min-height: 40rem;
+        max-height: 40rem;
+
+        top: 80px;
+        left: 50%;
+        right: auto;
+
+        transform: translate(-50%, -20px);
+    }
+
+    .open {
+        transform: translate(-50%, 0);
+    }
+}

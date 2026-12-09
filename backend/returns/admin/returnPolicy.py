@@ -60,6 +60,7 @@ class ReturnPolicyAdmin(ModelAdmin):
                 "classes": ("tab",),
                 "fields": (
                     "name",
+                    "shipping_class_rates",
                     "return_window_days",
                     "customer_return_charge",
                     "is_active",

@@ -81,8 +81,14 @@ class OrderService:
         # Shipping
         # ---------------------------------------------------------
 
-        shipping = OrderShippingService.calculate(
+        shipping_data = OrderShippingService.calculate(
             order=order,
+        )
+
+        shipping = shipping_data["rate"]
+
+        shipping_class_rate = (
+           shipping_data["shipping_class_rate"]
         )
 
         # ---------------------------------------------------------
@@ -100,6 +106,7 @@ class OrderService:
 
         order.subtotal = price_data["subtotal"]
         order.discount = price_data["discount"]
+        order.shipping_class_rate = shipping_class_rate
         order.shipping = shipping
         order.total = price_data["total"]
 
@@ -107,6 +114,7 @@ class OrderService:
             update_fields=[
                 "subtotal",
                 "discount",
+                "shipping_class_rate",
                 "shipping",
                 "total",
                 "updated_at",

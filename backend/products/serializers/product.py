@@ -126,6 +126,11 @@ class ProductListSerializer(serializers.ModelSerializer):
         read_only=True,
     )
 
+    options = OptionSerializer(
+        many=True,
+        read_only=True,
+    )
+
     variant = serializers.SerializerMethodField(read_only=True)
 
     class Meta:
@@ -135,6 +140,7 @@ class ProductListSerializer(serializers.ModelSerializer):
             "name",
             "slug",
             "media",
+            "options",
             "variant",
             "is_active",
         ]

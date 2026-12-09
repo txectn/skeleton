@@ -1,0 +1,32 @@
+.parent {
+    position: relative;
+    width: fit-content;
+    min-width: 18.25rem;
+}
+
+.menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    width: 100%;
+    background-color: var(--bg-main);
+    box-shadow: 0 5px 15px -4px var(--shadow-80);
+    padding: 1.4rem;
+    border-top: 2px solid var(--color-inverse);
+    border-radius: 0.5rem;
+    transform: translateY(2rem);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s ease;
+    z-index: 12;
+}
+
+.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}

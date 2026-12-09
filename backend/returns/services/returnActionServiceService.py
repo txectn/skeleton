@@ -181,13 +181,23 @@ class ReturnActionService:
                 refund_amount = order_total
 
             elif return_request.decision == ReturnRequest.Decision.CUSTOMER_RETURN:
-                policy = ReturnPolicy.objects.filter(
-                    is_active=True
-                ).first()
+                order = return_request.order
 
-                if not policy:
+                if not order.shipping_class_rate:
                     raise ValidationError({
-                        "message": "No active return policy found.",
+                        "message": "No shipping class rate is associated with this order.",
+                    })
+
+                try:
+                    policy = order.shipping_class_rate.return_policy
+                except ReturnPolicy.DoesNotExist:
+                    raise ValidationError({
+                        "message": "No return policy is configured for this shipping class rate.",
+                    })
+
+                if not policy.is_active:
+                    raise ValidationError({
+                        "message": "The return policy for this shipping class rate is inactive.",
                     })
 
                 return_charge = policy.customer_return_charge

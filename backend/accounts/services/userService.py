@@ -170,7 +170,10 @@ class UserService:
                     email,
                 )
 
-            return user
+            return {
+                "user": user,
+                "created": False,
+            }
 
         # ---------------------------------------------------------
         # Create new user
@@ -191,7 +194,10 @@ class UserService:
                 provider_user_id,
             )
 
-            return user
+            return {
+                "user": user,
+                "created": True,
+            }
 
         except IntegrityError:
 

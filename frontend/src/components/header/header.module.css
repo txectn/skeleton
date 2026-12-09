@@ -1,0 +1,103 @@
+.header,
+.bottomNav {
+    height: 7rem;
+    background-color: var(--bg-main);
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+}
+
+.scrolled {
+    box-shadow: 0 4px 12px -6px var(--shadow-80);
+}
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    position: relative;
+}
+
+.bottomNav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    top: auto;
+    border-top: 1px solid var(--border-main);
+    transform: translateY(0);
+    transition:
+        transform 300ms ease,
+        box-shadow 300ms ease;
+}
+
+.bScrolled {
+    transform: translateY(100%);
+    box-shadow: 0 -5px 15px -4px var(--shadow-80);
+}
+
+.bottomNavCol {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 100%;
+    flex: 1;
+}
+
+.bottomNavIcon{
+    position: relative;
+    height: fit-content;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bottomNavLabel {
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-medium);
+    color: var(--text-main);
+}
+
+.left {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.center {
+    flex: 3;
+    padding: 0 8rem;
+}
+
+.right {
+    width: fit-content;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+}
+
+@media(max-width: 960px) {
+    .center {
+        padding: 0 4rem;
+    }
+}
+
+@media(max-width: 800px) {
+    .center {
+        display: none;
+    }
+}
+
+@media(max-width: 600px) {
+    .bottomNav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+}

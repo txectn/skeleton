@@ -3,7 +3,7 @@ from rest_framework.exceptions import ValidationError
 from datetime import timedelta
 from django.utils import timezone
 
-from ..models import ReturnRequest, ReturnPolicy
+from ..models import ReturnRequest
 
 class ReturnRequestService:
 
@@ -32,9 +32,19 @@ class ReturnRequestService:
             )
 
         # Get active return policy
-        policy = ReturnPolicy.objects.filter(
+        if not order.shipping_class_rate:
+            raise ValidationError({
+                "message": "No shipping class rate is associated with this order.",
+            })
+
+        policy = order.shipping_class_rate.return_policies.filter(
             is_active=True,
         ).first()
+
+        if not policy:
+            raise ValidationError({
+                "message": "No active return policy is configured for this shipping class rate.",
+            })
 
         if not policy:
             raise ValidationError(

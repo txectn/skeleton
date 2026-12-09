@@ -60,7 +60,9 @@ class AuthService:
             # User
             # ---------------------------------------------------------
 
-            user = UserService.get_or_create(provider_user)
+            user_data = UserService.get_or_create(provider_user)
+
+            user = user_data["user"]
 
             # ---------------------------------------------------------
             # Profile
@@ -90,6 +92,7 @@ class AuthService:
                 "email": user.email,
                 "first_name": user.first_name,
                 "last_name": user.last_name,
+                "new_user": user_data["created"],
             }
         
         finally:
