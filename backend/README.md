@@ -79,7 +79,7 @@ Authorization: Bearer <provider_token>
 Content-Type: application/json
 ```
 
-- **Authentication:** Bearer token (Google authorization code, Facebook authorization code, Clerk session token).
+- **Bearer token:** (Google authorization code, Facebook authorization code, Clerk session token).
 
 **Request Body:**
 
