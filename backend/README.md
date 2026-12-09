@@ -46,15 +46,33 @@ Content-Type: application/json
 | `device.browser` | String | Browser user-agent string. |
 | `device.operating_system` | String | Operating system information. |
 
+
 #### Response
 
-On successful authentication, the backend returns authentication tokens:
+On successful authentication, the backend returns authentication tokens and user information.
 
 ```json
 {
     "tokens": {
         "access": "<access_token>",
         "refresh": "<refresh_token>"
-    }
+    },
+    "email": "<user_email>",
+    "first_name": "<first_name>",
+    "last_name": "<last_name>",
+    "new_user": false
 }
 ```
+
+#### Response Fields
+
+| Field | Type | Description |
+|---|---|---|
+| `tokens` | Object | Contains authentication tokens. |
+| `tokens.access` | String | JWT access token. |
+| `tokens.refresh` | String | JWT refresh token. |
+| `email` | String | Authenticated user's email address. |
+| `first_name` | String | User's first name. |
+| `last_name` | String | User's last name. |
+| `new_user` | Boolean | Indicates whether the user was newly registered. |
+
