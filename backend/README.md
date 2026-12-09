@@ -1,6 +1,6 @@
 # Backend API Documentation
 
-The backend is organized into **18 Django applications**, each responsible for a specific area of the system and its own API endpoints.
+The backend is organized into **18 Django applications**, each responsible for a specific area of the system and its own API endpoints. Here each app's documentation is provided.
 
 ## 1. Accounts
 
