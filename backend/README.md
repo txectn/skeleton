@@ -76,3 +76,42 @@ On successful authentication, the backend returns authentication tokens and user
 | `last_name` | String | User's last name. |
 | `new_user` | Boolean | Indicates whether the user was newly registered. |
 
+### 1.2. Refresh Token
+
+- **Endpoint:** `/api/refresh/`
+- **HTTP Method:** `POST`
+
+#### Request Data Format
+
+**Headers:**
+
+**Request Body:**
+
+```json
+{
+    "refresh": "<refresh_token>"
+}
+```
+
+#### Request Fields
+
+| Field | Type | Description |
+|---|---|---|
+| `refresh` | String | Refresh token to be used for generating new access and refresh tokens. |
+
+#### Response
+
+On successful token refresh, the backend returns new access token.
+
+```json
+{
+    "access": "<new_access_token>"
+}
+```
+
+#### Response Fields
+
+| Field | Type | Description |
+|---|---|---|
+| `access` | String | New JWT access token. |
+
